@@ -1,0 +1,40 @@
+# Pypr product registry. Read by the future `pypr` CLI; not consumed by anything yet.
+# Paths are relative to workspace_root. `~` is expanded by the reader.
+# Status: proposed schema. Fields marked (planned) have no implementation.
+workspace_root: ~/workspace
+
+gcp:                       # (planned) nothing provisioned
+  project: TBD
+  region: TBD
+
+products:
+  website:
+    name: Pypr
+    domain: pypr.work
+    path: pypr/website
+    type: static-frontend
+    host: vercel
+    dev: pnpm dev
+    build: pnpm build
+  apply:
+    name: PyprApply
+    domain: apply.pypr.work
+    path: apply                  # existing repo; layout: web/, backend/, extension/
+    status: beta
+    services: {}                 # backend services to be registered when deployed to GCP
+  board:
+    name: PyprBoard
+    domain: board.pypr.work
+    path: supaboard              # existing repo (README title: DashNinja)
+    type: nextjs
+    host: vercel
+    status: beta
+    dev: pnpm dev
+    build: pnpm build
+    services: {}
+  flow:
+    name: PyprFlow
+    domain: flow.pypr.work
+    path: null                   # no repository yet
+    status: coming-soon
+    services: {}
