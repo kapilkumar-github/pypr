@@ -3,7 +3,7 @@
 Source of truth for tokens: `src/app/globals.css`. Product data: `src/lib/products.ts`.
 
 ## Brand
-Premium, minimal, technical, editorial. References for quality (not to copy): Linear, Vercel, Stripe, Raycast. Wordmark: lowercase `pypr` + rounded-square mark with one brand dot. One brand accent (lime); products get restrained accents.
+Premium, minimal, technical, editorial. References for quality (not to copy): Linear, Vercel, Stripe, Raycast. Logo: faceted prism symbol + lowercase `pypr` wordmark (Space Grotesk bold). See Logo below. One brand accent (lime); products get restrained accents.
 
 ## Color tokens (semantic; use Tailwind names like `bg-surface`, `text-muted`)
 | Token | Dark | Light |
@@ -20,6 +20,19 @@ Premium, minimal, technical, editorial. References for quality (not to copy): Li
 | flow (coral) | #FF8A68 | #C2410C |
 
 Dark is default; theme via `next-themes` (class `.dark`). Product accents are for text, icons and illustrations only, never large fills. Brand lime is for small marks (dots, indices). Never put brand text on a light surface in dark-theme value. Contrast of `muted` and accents on their backgrounds has not been formally audited; run an audit before launch.
+
+## Logo
+Asymmetrical three-facet prism + lowercase `pypr` wordmark (Space Grotesk bold).
+
+**Files:** `src/components/branding/pypr-symbol.tsx` (geometry), `pypr-logo.tsx` (`<PyprLogo variant="full|symbol|wordmark" size="sm|md|lg|xl" className? />`, sizes = prism height 18/24/36/56px), `src/components/logo.tsx` (home link used by Nav and Footer), `src/app/icon.svg` (favicon, symbol only, wider gaps, follows OS `prefers-color-scheme`).
+
+**Geometry** (viewBox 66x54): apex P(52,4) upper right, tail T(3,50) bottom left, short right edge to Q(62,40), off-centre junction J(46.7,29.4). Facets: left ~45%, bottom ~35%, right ~20% of the area. Gaps are real negative space (SVG mask, 1.3 units), outer corners rounded (stroke-linejoin round). One set of paths for both themes.
+
+**Themes** (CSS only, `.pypr-mono` / `.pypr-spectrum` in `globals.css`, no JS redraw). Light: left #525252, bottom #171717, right #737373, subtle gradients and gloss; wordmark `foreground`. Dark: left cyan #22D3EE, blue #3B82F6, violet #8B5CF6; bottom #06B6D4, #4F46E5, #9333EA; right #D946EF, #FB7185, #F59E0B; wordmark `foreground`. Gradient and mask ids are unique per instance (`useId`).
+
+**Clear space:** at least half the prism height on all sides. **Minimum size:** symbol 16px tall (favicon), full logo 18px prism height.
+
+**Do:** use `PyprLogo`, keep the prism left of the wordmark, use symbol-only for icons. **Don't:** recolor the facets outside the two themes, flip or symmetrize the prism, add shadows, outlines or a container shape, set the wordmark in another font, use the full logo as a favicon.
 
 ## Typography
 Headings: Space Grotesk (`font-display`), tight tracking (-0.03 to -0.04em), weight 600. Body: Inter. Mono labels: system mono, uppercase, wide tracking. Loaded via `next/font/google`. Scale: hero 48→72px, section 36→48px, body 16–18px, line-height 1.6.

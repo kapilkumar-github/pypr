@@ -60,7 +60,7 @@ export const products: Product[] = [
       "Automated video production",
       "YouTube publishing on autopilot",
     ],
-    status: "coming-soon",
+    status: "beta",
     href: "https://flow.pypr.work",
   },
 ];

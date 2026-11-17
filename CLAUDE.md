@@ -6,7 +6,7 @@ Read this first in every session. Statuses are honest: "Implemented" means it ex
 Pypr = parent brand, https://pypr.work. Independent products, each its own Git repo, no coupling:
 - PyprApply — apply.pypr.work — careers. Repo `~/workspace/apply` (remote `kapilkumar-github/pypr`; dirs `web/ backend/ extension/`).
 - PyprBoard — board.pypr.work — dashboards. Repo `~/workspace/supaboard` (Next.js, deploys to Vercel).
-- PyprFlow — flow.pypr.work — AI video. No repo yet. Status: coming soon.
+- PyprFlow — flow.pypr.work — AI video. No repo yet. Status: beta.
 Other dirs in `~/workspace` (fablo, cove, keycard, cmd, org) are NOT confirmed Pypr products. Do not touch or register them without asking.
 
 ## Environments

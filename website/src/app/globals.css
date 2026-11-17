@@ -73,6 +73,17 @@
   }
 }
 
+/* Logo theme switch: same geometry, different fills. CSS only. */
+.pypr-spectrum {
+  display: none;
+}
+.dark .pypr-mono {
+  display: none;
+}
+.dark .pypr-spectrum {
+  display: inline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

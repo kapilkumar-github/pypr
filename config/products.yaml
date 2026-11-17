@@ -36,5 +36,5 @@ products:
     name: PyprFlow
     domain: flow.pypr.work
     path: null                   # no repository yet
-    status: coming-soon
+    status: beta
     services: {}
