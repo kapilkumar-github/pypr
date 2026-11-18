@@ -1,111 +1,189 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
-import { HeroVisual } from "@/components/hero-visual";
-import { ProductCard } from "@/components/product-card";
-import { Reveal } from "@/components/reveal";
-import { SectionHeading } from "@/components/section-heading";
+import { HeroComposition } from "@/components/hero-composition";
+import { Preview } from "@/components/previews";
+import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
-import { principles, products } from "@/lib/products";
+import { products, type Product } from "@/lib/products";
+import { cn } from "@/lib/utils";
+
+const accent = { apply: "var(--apply)", board: "var(--board)", motion: "var(--motion)" } as const;
+const dot = { apply: "bg-apply", board: "bg-board", motion: "bg-motion" } as const;
+
+function style(p: Product) {
+  return { "--accent": accent[p.id] } as React.CSSProperties;
+}
+
+function Tile({ p }: { p: Product }) {
+  return (
+    <li
+      style={style(p)}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 hover:border-(--accent)"
+    >
+      <div className="bg-[color-mix(in_oklab,var(--accent)_8%,var(--surface-2))] p-5 pb-0">
+        <div className="translate-y-3 transition-transform duration-500 group-hover:translate-y-1">
+          <Preview id={p.id} still />
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="font-display text-2xl font-medium tracking-[-0.03em]">{p.name}</h3>
+          <StatusBadge status={p.status} />
+        </div>
+        <p className="text-muted">{p.short}</p>
+        <a
+          href={p.href}
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-(--accent) after:absolute after:inset-0"
+        >
+          Explore {p.name} <ArrowUpRight className="size-4" aria-hidden />
+        </a>
+      </div>
+    </li>
+  );
+}
+
+function Showcase({ p, flip, wide }: { p: Product; flip?: boolean; wide?: boolean }) {
+  const text = (
+    <div className={cn("flex flex-col justify-center", wide && "max-w-xl")}>
+      <p className="flex items-center gap-3 text-sm font-medium">
+        <span className={cn("size-2 rounded-full", dot[p.id])} aria-hidden />
+        {p.name}
+        <StatusBadge status={p.status} />
+      </p>
+      <h2
+        id={`${p.id}-title`}
+        className="mt-5 font-display text-4xl font-medium leading-[1.05] tracking-[-0.04em] text-balance md:text-5xl"
+      >
+        {p.tagline}
+      </h2>
+      <p className="mt-5 max-w-md text-lg text-muted text-pretty">{p.description}</p>
+      <ul className="mt-6 space-y-2.5 text-sm">
+        {p.capabilities.map((c) => (
+          <li key={c} className="flex gap-2.5">
+            <Check className="mt-0.5 size-4 shrink-0 text-(--accent)" aria-hidden />
+            {c}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8">
+        <Button asChild size="lg">
+          <a href={p.href}>
+            Explore {p.name} <ArrowUpRight aria-hidden />
+          </a>
+        </Button>
+      </div>
+    </div>
+  );
+  const demo = <Preview id={p.id} />;
+  return (
+    <section
+      id={p.id}
+      aria-labelledby={`${p.id}-title`}
+      style={style(p)}
+      className="border-t border-border"
+    >
+      <div
+        className={cn(
+          "mx-auto max-w-page px-6 py-24 md:py-32",
+          wide ? "grid gap-14" : "grid items-center gap-14 lg:grid-cols-2 lg:gap-20",
+        )}
+      >
+        {wide ? (
+          <>
+            {text}
+            <div className="mx-auto w-full max-w-4xl">{demo}</div>
+          </>
+        ) : (
+          <>
+            <div className={cn(flip && "lg:order-2")}>{text}</div>
+            <div className={cn("w-full", flip && "lg:order-1")}>{demo}</div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
+  const [apply, board, motion] = products;
   return (
     <>
-      <section className="mx-auto grid max-w-page items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-[1.2fr_1fr]">
-        <Reveal>
-          <p className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            Pypr — software, independently built
-          </p>
-          <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-[-0.04em] text-balance md:text-7xl">
-            Intelligent products. Built for what&apos;s next.
+      <section aria-labelledby="hero-title" className="mx-auto max-w-page px-6 pb-24 pt-14 md:pt-20">
+        <div className="mx-auto max-w-5xl text-center">
+          <h1
+            id="hero-title"
+            className="font-display text-5xl font-medium leading-[1] tracking-[-0.05em] text-balance sm:text-6xl md:text-7xl"
+          >
+            Tools for your next move.
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted text-pretty">
-            A growing ecosystem of AI-powered tools designed to help you create,
-            understand, and move forward.
+          <p className="mx-auto mt-6 max-w-xl text-lg text-muted text-balance md:text-xl">
+            Build your career. Make sense of data. Bring ideas to video.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg">
-              <Link href="#products">
-                Explore Products <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="secondary">
-              <Link href="#about">Discover Pypr</Link>
+              <Link href="#products">Explore products</Link>
             </Button>
           </div>
-        </Reveal>
-        <Reveal delay={0.1} className="mx-auto w-full max-w-md lg:max-w-none">
-          <HeroVisual />
-        </Reveal>
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm" aria-label="Products">
+            {products.map((p) => (
+              <li key={p.id}>
+                <a
+                  href={p.href}
+                  className="inline-flex min-h-9 items-center gap-2 text-muted transition-colors hover:text-foreground"
+                >
+                  <span className={cn("size-2 rounded-full", dot[p.id])} aria-hidden />
+                  {p.name}
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mx-auto mt-16 max-w-6xl md:mt-20">
+          <HeroComposition />
+        </div>
       </section>
 
       <section id="products" aria-labelledby="products-title" className="border-t border-border">
-        <div className="mx-auto max-w-page px-6 py-24">
-          <SectionHeading id="products-title" eyebrow="Products" title="One ecosystem. Different possibilities." />
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {products.map((p, i) => (
-              <Reveal key={p.id} delay={i * 0.08}>
-                <ProductCard product={p} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="philosophy" aria-labelledby="philosophy-title" className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-page px-6 py-24">
-          <SectionHeading id="philosophy-title" eyebrow="Philosophy" title="Less busywork. More possibility." />
-          <ol className="mt-14 grid gap-10 md:grid-cols-3">
-            {principles.map((p, i) => (
-              <li key={p.title}>
-                <Reveal delay={i * 0.08}>
-                  <span className="font-mono text-sm text-brand">0{i + 1}</span>
-                  <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">{p.title}</h3>
-                  <p className="mt-3 text-muted">{p.body}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section id="about" aria-labelledby="ecosystem-title" className="border-t border-border">
-        <div className="mx-auto grid max-w-page gap-12 px-6 py-24 lg:grid-cols-2">
-          <div>
-            <SectionHeading id="ecosystem-title" eyebrow="Ecosystem" title="Made to grow." />
-            <p className="mt-6 max-w-lg text-lg text-muted text-pretty">
-              Pypr is an independent software company. Every product runs on its
-              own, with its own focus, and shares one engineering philosophy and
-              design language. New products join the ecosystem without disturbing
-              the ones already here.
-            </p>
-          </div>
-          <ul className="grid content-start gap-3 sm:grid-cols-2" aria-label="Ecosystem">
+        <div className="mx-auto max-w-page px-6 py-24 md:py-32">
+          <h2
+            id="products-title"
+            className="max-w-2xl font-display text-4xl font-medium leading-[1.05] tracking-[-0.04em] text-balance md:text-5xl"
+          >
+            Three tools. Three audiences. One maker.
+          </h2>
+          <p className="mt-5 max-w-xl text-lg text-muted text-pretty">
+            Each product stands alone, with its own focus and its own home. Use one, or all of them.
+          </p>
+          <ul className="mt-14 grid gap-5 lg:grid-cols-3">
             {products.map((p) => (
-              <li key={p.id} className="rounded-xl border border-border bg-surface p-4 text-sm font-medium">
-                {p.name}
-              </li>
+              <Tile key={p.id} p={p} />
             ))}
-            <li className="rounded-xl border border-dashed border-border p-4 text-sm text-muted">
-              More on the way
-            </li>
           </ul>
         </div>
       </section>
 
-      <section aria-labelledby="cta-title" className="border-t border-border">
-        <div className="mx-auto max-w-page px-6 py-24 text-center">
+      <Showcase p={apply} />
+      <Showcase p={board} flip />
+      <Showcase p={motion} wide />
+
+      <section id="about" aria-labelledby="about-title" className="border-t border-border">
+        <div className="mx-auto grid max-w-page gap-8 px-6 py-24 md:py-32 lg:grid-cols-2 lg:gap-20">
           <h2
-            id="cta-title"
-            className="mx-auto max-w-3xl font-display text-4xl font-semibold tracking-[-0.03em] text-balance md:text-6xl"
+            id="about-title"
+            className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.04em] text-balance md:text-5xl"
           >
-            Find your next favorite tool.
+            Thoughtful, useful software.
           </h2>
-          <div className="mt-10">
-            <Button asChild size="lg">
-              <Link href="#products">
-                Explore Products <ArrowRight aria-hidden />
-              </Link>
-            </Button>
+          <div className="max-w-lg space-y-5 text-lg text-muted text-pretty">
+            <p>
+              pypr makes software tools that do one job clearly. We use AI where it helps and keep
+              everything else simple.
+            </p>
+            <p>
+              Every product is independent, with its own audience, its own address and its own pace.
+              They share a maker and a standard of care, nothing more.
+            </p>
           </div>
         </div>
       </section>

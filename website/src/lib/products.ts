@@ -1,31 +1,34 @@
 export type ProductStatus = "live" | "beta" | "coming-soon";
-export type ProductId = "apply" | "board" | "flow";
+export type ProductId = "apply" | "board" | "motion";
 
 export interface Product {
   id: ProductId;
+  /** Lowercase brand name, as displayed. */
   name: string;
   tagline: string;
-  category: string;
+  /** One line for menus and tiles. */
+  short: string;
   description: string;
   capabilities: string[];
   status: ProductStatus;
+  /** Single source of truth for destinations. Update here only. */
   href: string;
 }
 
 export const STATUS_LABEL: Record<ProductStatus, string> = {
-  live: "Live",
-  beta: "Beta",
-  "coming-soon": "Coming Soon",
+  live: "live",
+  beta: "beta",
+  "coming-soon": "coming soon",
 };
 
 export const products: Product[] = [
   {
     id: "apply",
-    name: "PyprApply",
+    name: "pyprapply",
     tagline: "Your next opportunity starts here.",
-    category: "Career Platform",
+    short: "Resumes, mock interviews and job tracking.",
     description:
-      "AI-powered resume building, interview preparation, and job discovery.",
+      "Build a resume that fits the role, practice the interview, and keep every application in one place.",
     capabilities: [
       "Resume builder with AI optimization",
       "AI mock interviews",
@@ -36,10 +39,11 @@ export const products: Product[] = [
   },
   {
     id: "board",
-    name: "PyprBoard",
+    name: "pyprboard",
     tagline: "From data to clarity.",
-    category: "Analytics & Data Visualization",
-    description: "AI-powered dashboard creation and data visualization.",
+    short: "Turn spreadsheets into dashboards.",
+    description:
+      "Bring in a CSV, Excel file or Google Sheet and get charts you can explore and share.",
     capabilities: [
       "Dashboards from CSV, Excel and Sheets",
       "AI-assisted charts and exploration",
@@ -49,39 +53,20 @@ export const products: Product[] = [
     href: "https://board.pypr.work",
   },
   {
-    id: "flow",
-    name: "PyprFlow",
-    tagline: "From idea to published. On autopilot.",
-    category: "AI Video Production",
+    id: "motion",
+    name: "pyprmotion",
+    tagline: "From idea to published.",
+    short: "Make videos with AI and publish to YouTube.",
     description:
-      "AI-powered video production and automated YouTube publishing.",
+      "Start with an idea. pyprmotion writes the script, voices it, assembles the scenes and publishes to YouTube.",
     capabilities: [
       "AI scripts and voiceovers",
       "Automated video production",
-      "YouTube publishing on autopilot",
+      "YouTube publishing",
     ],
     status: "beta",
-    href: "https://flow.pypr.work",
+    href: "https://motion.pypr.work",
   },
 ];
 
-export const principles = [
-  {
-    title: "AI by design",
-    body: "Intelligence is part of the foundation of every product, not a feature bolted on afterwards.",
-  },
-  {
-    title: "Built for simplicity",
-    body: "Each tool does its job clearly. Fewer settings, fewer steps, less to learn.",
-  },
-  {
-    title: "Independent by purpose",
-    body: "Products stand alone, with their own focus and pace. Use one or all of them.",
-  },
-] as const;
-
-export const nav = [
-  { label: "Products", href: "/#products" },
-  { label: "Philosophy", href: "/#philosophy" },
-  { label: "About", href: "/#about" },
-] as const;
+export const nav = [{ label: "About", href: "/#about" }] as const;

@@ -11,16 +11,16 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const title = "Pypr — Intelligent products. Built for what's next.";
+const title = "pypr: tools for your next move";
 const description =
-  "A growing ecosystem of AI-powered tools designed to help you create, understand, and move forward.";
+  "Build your career. Make sense of data. Bring ideas to video. Three independent tools from one maker: pyprapply, pyprboard and pyprmotion.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pypr.work"),
-  title: { default: title, template: "%s · Pypr" },
+  title: { default: title, template: "%s · pypr" },
   description,
-  applicationName: "Pypr",
-  openGraph: { title, description, url: "https://pypr.work", siteName: "Pypr", type: "website" },
+  applicationName: "pypr",
+  openGraph: { title, description, url: "https://pypr.work", siteName: "pypr", type: "website" },
   twitter: { card: "summary_large_image", title, description },
   alternates: { canonical: "/" },
 };

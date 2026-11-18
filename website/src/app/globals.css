@@ -13,7 +13,7 @@
 
   --apply: #5b4bdb;
   --board: #0f766e;
-  --flow: #c2410c;
+  --motion: #c2410c;
 }
 
 .dark {
@@ -28,7 +28,7 @@
 
   --apply: #9d92ff;
   --board: #2dd4bf;
-  --flow: #ff8a68;
+  --motion: #ff8a68;
 }
 
 @theme inline {
@@ -42,7 +42,7 @@
   --color-brand-foreground: var(--brand-foreground);
   --color-apply: var(--apply);
   --color-board: var(--board);
-  --color-flow: var(--flow);
+  --color-motion: var(--motion);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -94,4 +94,12 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Engraved footer wordmark: a recessed cut in the page surface. */
+.engraved {
+  color: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  text-shadow:
+    0 -1px 0 color-mix(in oklab, #000 45%, transparent),
+    0 1px 0 color-mix(in oklab, var(--foreground) 9%, transparent);
 }
