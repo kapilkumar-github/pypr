@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Pypr tokens (website/src/app/globals.css, DESIGN_SYSTEM.md) + admin additions. Dark by default, light by OS preference. */
+:root {
+  --background: #090b10; --surface: #11151d; --surface-2: #181e29; --surface-3: #1f2633;
+  --foreground: #f5f7fa; --muted: #a0a8b8; --faint: #6b7385; --border: #293241; --border-strong: #3a4558;
+  --brand: #c8f560; --brand-foreground: #090b10;
+  --apply: #9d92ff; --board: #2dd4bf; --motion: #ff8a68;
+  --ok: #4ade80; --warn: #fbbf24; --danger: #f87171; --prod: #ef4444;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #fafaf8; --surface: #ffffff; --surface-2: #f2f4f7; --surface-3: #e9edf2;
+    --foreground: #151922; --muted: #626b7a; --faint: #8a93a3; --border: #e3e7ed; --border-strong: #cfd5de;
+    --brand: #5e7a00; --brand-foreground: #ffffff;
+    --apply: #5b4bdb; --board: #0f766e; --motion: #c2410c;
+    --ok: #15803d; --warn: #b45309; --danger: #b91c1c; --prod: #dc2626;
+    color-scheme: light;
+  }
+}
+@theme inline {
+  --color-background: var(--background); --color-surface: var(--surface); --color-surface-2: var(--surface-2); --color-surface-3: var(--surface-3);
+  --color-foreground: var(--foreground); --color-muted: var(--muted); --color-faint: var(--faint); --color-border: var(--border); --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand); --color-brand-foreground: var(--brand-foreground);
+  --color-apply: var(--apply); --color-board: var(--board); --color-motion: var(--motion);
+  --color-ok: var(--ok); --color-warn: var(--warn); --color-danger: var(--danger); --color-prod: var(--prod);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+html, body { background: var(--background); color: var(--foreground); }
+body { font-family: var(--font-sans); font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.input { height: 32px; width: 100%; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 0 10px; color: var(--foreground); }
+.input:focus { border-color: var(--border-strong); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 35%, transparent); }
+textarea.input { height: auto; padding: 8px 10px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-weight: 500; transition: background-color 150ms, border-color 150ms; }
+.btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--brand); color: var(--brand-foreground); border-color: transparent; }
+.btn-primary:hover { background: color-mix(in srgb, var(--brand) 88%, var(--foreground)); }
+.btn-danger { color: var(--danger); }
+table.data { width: 100%; border-collapse: collapse; }
+table.data th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; background: var(--surface); position: sticky; top: 0; }
+table.data td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.data tr:hover td { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+table.data td.r, table.data th.r { text-align: right; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
