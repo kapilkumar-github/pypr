@@ -27,6 +27,9 @@ Next.js: this version differs from older ones. Read `website/node_modules/next/d
 ## Security
 No secrets in Git; provide `.env.example`. No long-lived GCP JSON keys: user login for admin, impersonated service accounts / Workload Identity Federation for CI. Secrets in Secret Manager. Never expose cloud credentials to frontends.
 
+## User data isolation (all products, hard rule)
+A user must never see or change another user's data. Everything stored for a user carries its owner, and the server filters every read, write, list, count, search, file download, background job, notification and cost line by the signed-in user, taken from the verified session. Ids that come from the client (URL, header, body) are looked up only inside that user's own data; anything else answers 404. Cross-user views exist only behind a separate, authenticated admin path. A new table, file store, cache or queue needs an owner before it ships. Test every such change with two accounts. How each product does it: Motion `app/src/lib/tenant.ts` (studios), Apply backend owner checks (`owns`, `ownsWorkspace`, `ownedSession`, `lockJob`, queries with `user_id`), Board keeps data per user in the browser until it has a backend.
+
 ## Approval required before
 Deleting cloud resources, terraform destroy, deleting databases, changing prod IAM, any prod deploy, irreversible migrations, creating paid resources (state purpose, monthly cost, cheaper alternative, removal ease first; recommend a billing budget first), moving or renaming existing projects.
 
