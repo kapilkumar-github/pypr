@@ -3,7 +3,7 @@
 Source of truth for tokens: `src/app/globals.css`. Product data: `src/lib/products.ts`.
 
 ## Brand
-Premium, minimal, technical, editorial. References for quality (not to copy): Linear, Vercel, Stripe, Raycast. Logo: faceted prism symbol + lowercase `pypr` wordmark (Space Grotesk bold). See Logo below. One brand accent (lime); products get restrained accents.
+Premium, minimal, technical, editorial. References for quality (not to copy): Linear, Vercel, Stripe, Raycast. Logo: faceted prism symbol + lowercase `pypr` wordmark (Space Grotesk bold). See Logo below. One brand accent (lime); each product gets one restrained accent.
 
 ## Color tokens (semantic; use Tailwind names like `bg-surface`, `text-muted`)
 | Token | Dark | Light |
@@ -16,8 +16,6 @@ Premium, minimal, technical, editorial. References for quality (not to copy): Li
 | border | #293241 | #E3E7ED |
 | brand | #C8F560 | #5E7A00 |
 | apply (indigo/violet) | #9D92FF | #5B4BDB |
-| board (teal) | #2DD4BF | #0F766E |
-| motion (coral) | #FF8A68 | #C2410C |
 
 Dark is default; theme via `next-themes` (class `.dark`). Product accents are for text, icons and illustrations only, never large fills. Brand lime is for small marks (dots, indices). Never put brand text on a light surface in dark-theme value. Contrast of `muted` and accents on their backgrounds has not been formally audited; run an audit before launch.
 
@@ -41,15 +39,14 @@ Headings: Space Grotesk (`font-display`), tight tracking (-0.03 to -0.04em), wei
 4px base (Tailwind default scale). Max container `80rem` (1280px, token `max-w-page`), 24px side gutters. Section padding `py-24`. Generous whitespace, borders over shadows.
 
 ## Components
-`Button` (primary/secondary/ghost, sm/md/lg), `Nav` (+ mobile menu), `Footer`, `Logo`, `ThemeToggle`, `SectionHeading`, `StatusBadge` (Live/Beta/Coming Soon), `Constellation` (hero: prism at centre, one node per product from `products`, beam to the selected node, detail panel per product; all panels render without JS), `ProductVisual`, `Reveal`. `components.json` is set up so `shadcn add` works. Add components only when used twice.
+`Button` (primary/secondary/ghost, sm/md/lg), `Nav` (+ mobile menu), `Footer`, `Logo`, `ThemeToggle`, `StatusBadge` (Live/Beta/Coming Soon), `PrismStage` (hero: light enters the prism, one lit beam reaches the product preview, dashed beams mark slots for future products), `ApplyPreview` (animated sample resume and tracker; sample data, labelled as such).
 
 ## Motion
-Entrance fade+rise (500ms, once) via `Reveal`; card hover lift 4px; icon nudge on link hover. All motion honors `prefers-reduced-motion` (Motion's `useReducedMotion` and a global CSS fallback). No parallax, neon, or looping effects.
+Hero stage is the one authored moment: `PrismStage` plays once when it enters the viewport (beam draws, preview and slots rise in). Hover lift is not used. All motion honors `prefers-reduced-motion` (Motion's `useReducedMotion` and a global CSS fallback).
 
-Scroll story (`ScrollStory`, section `#story`): a 520svh track with a pinned stage. Scroll progress drives the incoming light and each product beam (pathLength), and switches five chapters (Pypr, Apply, Board, Motion, Grow). The chapter rail is clickable. With `prefers-reduced-motion` it renders as plain stacked chapters, no pinning. Beams use product accents on lines and text only, per the Own Hue rule.
 
 ## Responsive
-Mobile-first. Breakpoints: `md` 768 (nav inline, 2-col cards), `lg` 1024 (3-col cards, split hero). Mobile nav is a disclosure with `aria-expanded`.
+Mobile-first. Breakpoints: `md` 768 (nav inline, beam stage shows dashed slots on both sides of the preview; below it the stage is prism, one beam, preview), `lg` 1024 (product section splits into sticky text and capability list). Mobile nav is a disclosure with `aria-expanded`.
 
 ## Accessibility (target WCAG 2.2 AA)
 Semantic landmarks, skip link, one `h1`, labelled sections, visible 2px focus ring, keyboard-operable menu, decorative SVG `aria-hidden`, status shown as text not color alone. Not yet verified with a screen reader or automated audit.

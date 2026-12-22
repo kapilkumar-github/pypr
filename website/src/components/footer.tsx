@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-page gap-12 px-6 pt-16 md:grid-cols-[2fr_1fr_1fr]">
         <div className="max-w-xs space-y-4">
           <Logo />
-          <p className="text-sm text-muted">Independent software tools from one small maker.</p>
+          <p className="text-sm text-muted">Focused software tools from one small maker.</p>
         </div>
         <nav aria-label="Products">
           <h2 className="mb-4 text-sm font-medium">Products</h2>

@@ -1,5 +1,5 @@
 export type ProductStatus = "live" | "beta" | "coming-soon";
-export type ProductId = "apply" | "board" | "motion";
+export type ProductId = "apply";
 
 export interface Product {
   id: ProductId;
@@ -9,7 +9,8 @@ export interface Product {
   /** One line for menus and tiles. */
   short: string;
   description: string;
-  capabilities: string[];
+  /** What exists today, one entry per capability. */
+  capabilities: { title: string; text: string }[];
   status: ProductStatus;
   /** Single source of truth for destinations. Update here only. */
   href: string;
@@ -26,47 +27,35 @@ export const products: Product[] = [
     id: "apply",
     name: "pyprapply",
     tagline: "Your next opportunity starts here.",
-    short: "Resumes, mock interviews and job tracking.",
+    short: "Resumes, interview practice and job tracking.",
     description:
       "Build a resume that fits the role, practice the interview, and keep every application in one place.",
     capabilities: [
-      "Resume builder with AI optimization",
-      "AI mock interviews",
-      "Job board and application tracking",
+      {
+        title: "Resume builder",
+        text: "Write a resume once, tailor it per role, share it by link and export a PDF. Upload an existing one to start.",
+      },
+      {
+        title: "Job match",
+        text: "Paste a posting and see how your resume lines up with it, with optional AI analysis.",
+      },
+      {
+        title: "Job tracker and Chrome extension",
+        text: "Save a job from any employer site, apply there, then mark it applied. pyprapply never submits for you.",
+      },
+      {
+        title: "Interview practice",
+        text: "Preparation workspaces per career goal, with multiple-choice rounds, a code playground, machine coding and system design boards.",
+      },
     ],
     status: "beta",
     href: "https://apply.pypr.work",
   },
-  {
-    id: "board",
-    name: "pyprboard",
-    tagline: "From data to clarity.",
-    short: "Turn spreadsheets into dashboards.",
-    description:
-      "Bring in a CSV, Excel file or Google Sheet and get charts you can explore and share.",
-    capabilities: [
-      "Dashboards from CSV, Excel and Sheets",
-      "AI-assisted charts and exploration",
-      "Shareable, customizable insights",
-    ],
-    status: "beta",
-    href: "https://board.pypr.work",
-  },
-  {
-    id: "motion",
-    name: "pyprmotion",
-    tagline: "From idea to published.",
-    short: "Make videos with AI and publish to YouTube.",
-    description:
-      "Start with an idea. pyprmotion writes the script, voices it, assembles the scenes and publishes to YouTube.",
-    capabilities: [
-      "AI scripts and voiceovers",
-      "Automated video production",
-      "YouTube publishing",
-    ],
-    status: "beta",
-    href: "https://motion.pypr.work",
-  },
 ];
 
-export const nav = [{ label: "About", href: "/#about" }] as const;
+export const [apply] = products;
+
+export const nav = [
+  { label: "pyprapply", href: "/#pyprapply" },
+  { label: "About", href: "/#about" },
+] as const;

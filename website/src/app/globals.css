@@ -12,8 +12,6 @@
   --brand-foreground: #ffffff;
 
   --apply: #5b4bdb;
-  --board: #0f766e;
-  --motion: #c2410c;
 }
 
 .dark {
@@ -27,8 +25,6 @@
   --brand-foreground: #090b10;
 
   --apply: #9d92ff;
-  --board: #2dd4bf;
-  --motion: #ff8a68;
 }
 
 @theme inline {
@@ -41,8 +37,6 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-apply: var(--apply);
-  --color-board: var(--board);
-  --color-motion: var(--motion);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;

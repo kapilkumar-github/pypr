@@ -13,7 +13,7 @@ const spaceGrotesk = Space_Grotesk({
 
 const title = "pypr: tools for your next move";
 const description =
-  "Build your career. Make sense of data. Bring ideas to video. Three independent tools from one maker: pyprapply, pyprboard and pyprmotion.";
+  "pypr builds focused software tools. The first, pyprapply, covers your resume, interview practice and every job application in one place.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pypr.work"),
